@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kotak Kejutan</title>
+  <style>
+    body {
+      margin:0;min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ffecd2,#03fffb);
+      font-family:'Poppins',sans-serif
+    }
+    .box {
+      width:220px;height:220px;background:#fff;
+      border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,0.15);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:transform .4s;
+      position:relative;overflow:hidden
+    }
+    .box:hover{transform:scale(1.05)}
+    .lid {
+      position:absolute;top:0;left:0;width:100%;height:50%;
+      background:#cf7b7b;border-radius:16px 16px 0 0;
+      transition:transform .6s ease;transform-origin:top
+    }
+    .message {
+      opacity:0;transform:translateY(30px);
+      transition:all .6s ease;font-size:16px;text-align:center;
+      padding:10px;color:#333;line-height:1.4
+    }
+    .box.open .lid {transform:rotateX(150deg)}
+    .box.open .message {opacity:1;transform:translateY(0);animation: fadeIn 1s ease}
+    @keyframes fadeIn {
+      0% {opacity:0;transform:translateY(20px)}
+      100% {opacity:1;transform:translateY(0)}
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="surpriseBox">
+    <div class="lid"></div>
+    <div class="message" id="message">Klik untuk buka ✨</div>
+  </div>
+
+  <!-- Backsound -->
+  <audio id="bgmusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const messages = [
+      "Hai, makasi ya sudah mau menyempatkan diri untuk membuka ini ",
+      "Aku tau mungkin kamu lagi sibuk, tapi aku pengen bilang sesuatu ",
+      "Sebenarnya tujuan aku mau ngajak kenalan, semoga kamu nggak keberatan 😊",
+      "Ini sebagai bentuk penyampaian aja ya,",
+      "Kalau ga disampaikan rasanya kaya sayang aja,kaya belum mulai udah udah ending ✨",
+      "Kalau setuju bisa ketik 2 ya ,kalo ketik 1 udah kurang bagus kayanya"
+    ];
+
+    const box = document.getElementById('surpriseBox');
+    const msg = document.getElementById('message');
+    const music = document.getElementById('bgmusic');
+
+    let index = 0;
+
+    box.addEventListener('click', ()=>{
+      box.classList.toggle('open');
+      if(box.classList.contains('open')){
+        msg.textContent = messages[index];
+        music.play();
+
+        // Geser ke pesan berikutnya
+        index++;
+        if(index >= messages.length){
+          index = 0; // ulang dari awal
+        }
+      } else {
+        msg.textContent = "Klik untuk buka ✨";
+        music.pause();
+        music.currentTime = 0;
+      }
+    });
+  </script>
+</body>
+</html>
